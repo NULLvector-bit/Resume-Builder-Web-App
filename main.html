@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Webapp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./main.css" />
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <div class="resume-form">
+      <div class="details">
+        <input type="text" class="name" placeholder="Enter name" />
+        <input type="email" class="email" placeholder="Enter email" />
+        <input type="tel" class="phone" placeholder="Enter phone" />
+        <input type="text" class="city" placeholder="Enter city" />
+        <input type="text" class="jobtitle" placeholder="Enter Job title" />
+        <input type="text" class="summary" placeholder="Enter summary" />
+      </div>
+
+      <div class="education">
+        <div class="education-entry">
+          <input
+            type="text"
+            class="institution"
+            placeholder="Enter institution name"
+          />
+          <input type="text" class="degree" placeholder="Enter degree" />
+          <div class="chronology">
+            <input type="month" class="start" placeholder="Enter Start date" />
+            <input type="month" class="end" placeholder="Enter end date" />
+            <p>Did it end?</p>
+            <input type="checkbox" class="ended" />
+          </div>
+          <input type="text" class="grade" placeholder="Enter grade" />
+          <input
+            type="text"
+            class="location"
+            placeholder="Enter institute location"
+          />
+          <button type="button" class="remove">Remove Entry</button>
+        </div>
+        <button type="button" class="add">Add new Entry</button>
+      </div>
+
+      <div class="skills">
+        <div class="skills-entry">
+          <input type="text" class="skill" placeholder="Enter your skills" />
+          <button type="button" class="remove">Remove Entry</button>
+        </div>
+        <button type="button" class="add">Add new Entry</button>
+      </div>
+
+      <div class="project">
+        <div class="project-entry">
+          <input type="text" class="name" placeholder="Enter project name" />
+          <input
+            type="text"
+            class="summary"
+            placeholder="Enter project summary"
+          />
+          <input
+            type="text"
+            class="tools"
+            placeholder="Enter skills/tools used"
+          />
+          <input type="url" class="link" placeholder="Enter github link" />
+          <button type="button" class="remove">Remove Entry</button>
+        </div>
+        <button type="button" class="add">Add new Entry</button>
+      </div>
+
+      <div class="experience">
+        <div class="experience-entry">
+          <input type="text" class="company" placeholder="Enter company name" />
+          <input type="text" class="role" placeholder="Enter role" />
+          <div class="chronology">
+            <input type="month" class="start" placeholder="Enter Start date" />
+            <input type="month" class="end" placeholder="Enter end date" />
+            <p>Did it end?</p>
+            <input type="checkbox" class="ended" />
+          </div>
+          <input
+            type="text"
+            class="description"
+            placeholder="Enter work description"
+          />
+          <input
+            type="text"
+            class="location"
+            placeholder="Enter company location"
+          />
+          <button type="button" class="remove">Remove Entry</button>
+        </div>
+        <button type="button" class="add">Add new Entry</button>
+      </div>
+    </div>
+  </body>
+</html>
