@@ -33,15 +33,19 @@
           />
           <input type="text" class="degree" placeholder="Enter degree" />
           <div class="chronology">
-            <input type="month" class="start" placeholder="Enter Start date" />
-            <input type="month" class="end" placeholder="Enter end date" />
+            <input
+              type="month"
+              class="edu-start"
+              placeholder="Enter Start date"
+            />
+            <input type="month" class="edu-end" placeholder="Enter end date" />
             <p>Did it end?</p>
-            <input type="checkbox" class="ended" />
+            <input type="checkbox" class="edu-ended" />
           </div>
           <input type="text" class="grade" placeholder="Enter grade" />
           <input
             type="text"
-            class="location"
+            class="edu-location"
             placeholder="Enter institute location"
           />
           <button type="button" class="remove">Remove Entry</button>
@@ -59,10 +63,14 @@
 
       <div class="project">
         <div class="project-entry">
-          <input type="text" class="name" placeholder="Enter project name" />
           <input
             type="text"
-            class="summary"
+            class="project-name"
+            placeholder="Enter project name"
+          />
+          <input
+            type="text"
+            class="project-summary"
             placeholder="Enter project summary"
           />
           <input
@@ -81,10 +89,14 @@
           <input type="text" class="company" placeholder="Enter company name" />
           <input type="text" class="role" placeholder="Enter role" />
           <div class="chronology">
-            <input type="month" class="start" placeholder="Enter Start date" />
-            <input type="month" class="end" placeholder="Enter end date" />
+            <input
+              type="month"
+              class="exp-start"
+              placeholder="Enter Start date"
+            />
+            <input type="month" class="exp-end" placeholder="Enter end date" />
             <p>Did it end?</p>
-            <input type="checkbox" class="ended" />
+            <input type="checkbox" class="exp-ended" />
           </div>
           <input
             type="text"
@@ -93,13 +105,31 @@
           />
           <input
             type="text"
-            class="location"
+            class="exp-location"
             placeholder="Enter company location"
           />
           <button type="button" class="remove">Remove Entry</button>
         </div>
         <button type="button" class="add">Add new Entry</button>
       </div>
+    </div>
+    <div class="resume-preview">
+      <div class="details-preview">
+        <div class="details-preview">
+          <div class="name-preview"></div>
+          <div class="jobtitle-preview"></div>
+          <div class="contact-preview">
+            <div class="email-preview"></div>
+            <div class="phone-preview"></div>
+            <div class="city-preview"></div>
+          </div>
+          <div class="summary-preview"></div>
+        </div>
+      </div>
+      <div class="education-preview"></div>
+      <div class="skills-preview"></div>
+      <div class="project-preview"></div>
+      <div class="experience-preview"></div>
     </div>
   </body>
 </html>
