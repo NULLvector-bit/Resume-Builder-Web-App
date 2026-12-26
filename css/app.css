@@ -251,8 +251,13 @@ button:focus-visible {
   background: transparent;
 }
 
-.download-button {
+.clear-button {
   margin-left: auto;
+  color: var(--muted);
+  background: transparent;
+}
+
+.download-button {
   color: var(--brand-ink);
   background: var(--brand);
   border-color: var(--brand);
