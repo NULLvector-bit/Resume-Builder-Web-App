@@ -1,0 +1,155 @@
+/* ---------- Resume: Template 2 (Minimal black and white) ---------- */
+
+.template-2 {
+  display: flex;
+  flex-direction: column;
+  padding: 16mm 18mm;
+}
+
+.template-2 .details-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.template-2 .name-preview {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.template-2 .jobtitle-preview {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.template-2 .contact-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+  margin-top: 2mm;
+  font-size: 11px;
+  color: #444444;
+}
+
+.template-2 .summary-preview::before {
+  content: "About me";
+}
+
+.template-2 .summary-preview,
+.template-2 .education-preview,
+.template-2 .skills-preview,
+.template-2 .project-preview,
+.template-2 .experience-preview {
+  margin-top: 5mm;
+  padding-top: 5mm;
+  font-size: 12px;
+  line-height: 1.6;
+  border-top: 1px solid var(--accent);
+}
+
+.template-2 .experience-preview {
+  order: 1;
+}
+
+.template-2 .education-preview {
+  order: 2;
+}
+
+.template-2 .project-preview {
+  order: 3;
+}
+
+.template-2 .skills-preview {
+  order: 4;
+}
+
+.template-2 .summary-preview::before,
+.template-2 .education-preview::before,
+.template-2 .skills-preview::before,
+.template-2 .project-preview::before,
+.template-2 .experience-preview::before {
+  display: block;
+  margin-bottom: 3mm;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.template-2 .education-item,
+.template-2 .experience-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 6mm;
+}
+
+.template-2 .experience-item-role {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.template-2 .experience-item-company {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 12px;
+  text-align: right;
+}
+
+.template-2 .experience-item-location {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.template-2 .experience-item-dates {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: right;
+}
+
+.template-2 .experience-item-description {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 1mm;
+}
+
+.template-2 .education-item-institution {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.template-2 .education-item-location {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+
+.template-2 .education-item-degree {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.template-2 .education-item-dates {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: right;
+}
+
+.template-2 .education-item-grade {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.template-2 .skills-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+}
+
+.template-2 .skills-preview::before {
+  flex-basis: 100%;
+}

@@ -1,0 +1,92 @@
+.resume-preview {
+  --accent: #111111;
+  --font: "JetBrains Mono", monospace;
+
+  color-scheme: light;
+  width: 210mm;
+  min-height: 297mm;
+  flex-shrink: 0;
+  padding: 16mm;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-family: var(--font);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  box-shadow: 0 30px 60px -40px var(--shadow);
+}
+
+/* ---------- Resume: shared ---------- */
+
+.name-preview {
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.contact-preview > div:empty,
+.summary-preview:empty,
+.education-preview:empty,
+.skills-preview:empty,
+.project-preview:empty,
+.experience-preview:empty {
+  display: none;
+}
+
+.education-preview:not(:empty)::before {
+  content: "Education";
+}
+
+.skills-preview:not(:empty)::before {
+  content: "Skills";
+}
+
+.project-preview:not(:empty)::before {
+  content: "Projects";
+}
+
+.experience-preview:not(:empty)::before {
+  content: "Experience";
+}
+
+.education-preview::before,
+.skills-preview::before,
+.project-preview::before,
+.experience-preview::before {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.education-item,
+.project-item,
+.experience-item {
+  margin-bottom: 4mm;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.education-item-institution,
+.experience-item-role,
+.project-item-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.education-item-dates,
+.education-item-grade,
+.education-item-location,
+.experience-item-dates,
+.experience-item-location,
+.project-item-tools {
+  font-size: 12px;
+  color: #666666;
+}
+
+.project-item-link {
+  font-size: 12px;
+  color: var(--accent);
+  word-break: break-all;
+}

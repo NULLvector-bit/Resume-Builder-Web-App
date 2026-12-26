@@ -1,0 +1,184 @@
+function renderPreview(data) {
+  renderDetails(data.details);
+
+  document
+    .querySelector(".skills-preview")
+    .replaceChildren(...renderSkills(data.skills));
+
+  document
+    .querySelector(".education-preview")
+    .replaceChildren(...renderEducation(data.education));
+
+  document
+    .querySelector(".project-preview")
+    .replaceChildren(...renderProjects(data.projects));
+  document
+    .querySelector(".experience-preview")
+    .replaceChildren(...renderExperience(data.experience));
+}
+
+function renderDetails(details) {
+  document.querySelector(".name-preview").textContent = details.name;
+  document.querySelector(".jobtitle-preview").textContent = details.jobtitle;
+  document.querySelector(".email-preview").textContent = details.email;
+  document.querySelector(".phone-preview").textContent = details.phone;
+  document.querySelector(".city-preview").textContent = details.city;
+  document.querySelector(".summary-preview").textContent = details.summary;
+}
+
+function renderSkills(skills) {
+  return skills
+    .filter((skill) => skill.trim() !== "")
+    .map((skill) => {
+      const item = document.createElement("div");
+      item.textContent = skill;
+      return item;
+    });
+}
+
+function renderEducation(educations) {
+  return educations
+    .filter(
+      (education) =>
+        education.institution.trim() !== "" ||
+        education.degree.trim() !== "" ||
+        education.grade.trim() !== "" ||
+        education.location.trim() !== "" ||
+        education.start.trim() !== "" ||
+        education.end.trim() !== "",
+    )
+    .map((education) => {
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("education-item");
+
+      const institution = document.createElement("div");
+      institution.classList.add("education-item-institution");
+      institution.textContent = education.institution;
+
+      const degree = document.createElement("div");
+      degree.classList.add("education-item-degree");
+      degree.textContent = education.degree;
+
+      const dates = document.createElement("div");
+      dates.classList.add("education-item-dates");
+      dates.textContent = formatDates(
+        education.start,
+        education.end,
+        education.ended,
+      );
+
+      const grade = document.createElement("div");
+      grade.classList.add("education-item-grade");
+      grade.textContent = education.grade;
+
+      const location = document.createElement("div");
+      location.classList.add("education-item-location");
+      location.textContent = education.location;
+
+      wrapper.append(institution, degree, dates, grade, location);
+
+      return wrapper;
+    });
+}
+
+function renderProjects(projects) {
+  return projects
+    .filter(
+      (project) =>
+        project.name.trim() !== "" ||
+        project.summary.trim() !== "" ||
+        project.tools.trim() !== "" ||
+        project.link.trim() !== "",
+    )
+    .map((project) => {
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("project-item");
+
+      const name = document.createElement("div");
+      name.classList.add("project-item-name");
+      name.textContent = project.name;
+
+      const summary = document.createElement("div");
+      summary.classList.add("project-item-summary");
+      summary.textContent = project.summary;
+
+      const tools = document.createElement("div");
+      tools.classList.add("project-item-tools");
+      tools.textContent = project.tools;
+
+      wrapper.append(name, summary, tools);
+
+      if (project.link.trim() !== "") {
+        const link = document.createElement("a");
+        link.classList.add("project-item-link");
+        link.textContent = project.link;
+
+        if (
+          project.link.startsWith("https://") ||
+          project.link.startsWith("http://")
+        ) {
+          link.href = project.link;
+        }
+
+        link.target = "_blank";
+        link.rel = "noopener";
+        wrapper.append(link);
+      }
+
+      return wrapper;
+    });
+}
+
+function renderExperience(experiences) {
+  return experiences
+    .filter(
+      (experience) =>
+        experience.company.trim() !== "" ||
+        experience.role.trim() !== "" ||
+        experience.description.trim() !== "" ||
+        experience.location.trim() !== "" ||
+        experience.start.trim() !== "" ||
+        experience.end.trim() !== "",
+    )
+    .map((experience) => {
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("experience-item");
+
+      const role = document.createElement("div");
+      role.classList.add("experience-item-role");
+      role.textContent = experience.role;
+
+      const company = document.createElement("div");
+      company.classList.add("experience-item-company");
+      company.textContent = experience.company;
+
+      const dates = document.createElement("div");
+      dates.classList.add("experience-item-dates");
+      dates.textContent = formatDates(
+        experience.start,
+        experience.end,
+        experience.ended,
+      );
+
+      const location = document.createElement("div");
+      location.classList.add("experience-item-location");
+      location.textContent = experience.location;
+
+      const description = document.createElement("div");
+      description.classList.add("experience-item-description");
+      description.textContent = experience.description;
+
+      wrapper.append(role, company, dates, location, description);
+
+      return wrapper;
+    });
+}
+function formatDates(start, end, ended) {
+  if (start.trim() === "") return "";
+
+  if (ended) {
+    return `${start} – ${end}`;
+  }
+
+  return `${start} – Present`;
+}
