@@ -1,7 +1,9 @@
 const resume = document.querySelector(".resume-form");
-
+let saveTimer;
 resume.addEventListener("input", () => {
-  renderPreview(getFormData());
+  const data = getFormData();
+  renderPreview(data);
+  scheduleSave(data);
 });
 resume.addEventListener("click", (event) => {
   const addButton = event.target.closest(".add");
@@ -9,9 +11,16 @@ resume.addEventListener("click", (event) => {
   if (!addButton && !removeButton) return;
   if (addButton) addEntry(addButton);
   if (removeButton) removeEntry(removeButton);
-  renderPreview(getFormData());
+  const data = getFormData();
+  renderPreview(data);
+  scheduleSave(data);
 });
-
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    clearTimeout(saveTimer);
+    saveData(getFormData());
+  }
+});
 function renderPreview(data) {
   renderDetails(data.details);
 
@@ -274,4 +283,82 @@ function removeEntry(button) {
   if (entries.length <= 1) return;
 
   entry.remove();
+}
+function saveData(data) {
+  localStorage.setItem("resumeData", JSON.stringify(data));
+}
+function scheduleSave(data) {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveData(data);
+  }, 500);
+}
+function loadData() {
+  const saved = localStorage.getItem("resumeData");
+  if (!saved) return null;
+  return JSON.parse(saved);
+}
+function matchEntryCount(sectionSelector, count) {
+  const section = document.querySelector(sectionSelector);
+  const addButton = section.querySelector(".add");
+
+  while (section.querySelectorAll(".entry").length < count) {
+    addEntry(addButton);
+  }
+}
+function fillForm(data) {
+  const details = document.querySelector(".details");
+  details.querySelector(".name").value = data.details.name;
+  details.querySelector(".email").value = data.details.email;
+  details.querySelector(".phone").value = data.details.phone;
+  details.querySelector(".city").value = data.details.city;
+  details.querySelector(".jobtitle").value = data.details.jobtitle;
+  details.querySelector(".summary").value = data.details.summary;
+
+  matchEntryCount(".education", data.education.length);
+  const educationEntries = document.querySelectorAll(".education-entry");
+  data.education.forEach((education, index) => {
+    const entry = educationEntries[index];
+    entry.querySelector(".institution").value = education.institution;
+    entry.querySelector(".degree").value = education.degree;
+    entry.querySelector(".edu-start").value = education.start;
+    entry.querySelector(".edu-end").value = education.end;
+    entry.querySelector(".edu-ended").checked = education.ended;
+    entry.querySelector(".grade").value = education.grade;
+    entry.querySelector(".edu-location").value = education.location;
+  });
+
+  matchEntryCount(".skills", data.skills.length);
+  const skillEntries = document.querySelectorAll(".skills-entry");
+  data.skills.forEach((skill, index) => {
+    skillEntries[index].querySelector(".skill").value = skill;
+  });
+
+  matchEntryCount(".project", data.projects.length);
+  const projectEntries = document.querySelectorAll(".project-entry");
+  data.projects.forEach((project, index) => {
+    const entry = projectEntries[index];
+    entry.querySelector(".project-name").value = project.name;
+    entry.querySelector(".project-summary").value = project.summary;
+    entry.querySelector(".tools").value = project.tools;
+    entry.querySelector(".link").value = project.link;
+  });
+
+  matchEntryCount(".experience", data.experience.length);
+  const experienceEntries = document.querySelectorAll(".experience-entry");
+  data.experience.forEach((experience, index) => {
+    const entry = experienceEntries[index];
+    entry.querySelector(".company").value = experience.company;
+    entry.querySelector(".role").value = experience.role;
+    entry.querySelector(".exp-start").value = experience.start;
+    entry.querySelector(".exp-end").value = experience.end;
+    entry.querySelector(".exp-ended").checked = experience.ended;
+    entry.querySelector(".description").value = experience.description;
+    entry.querySelector(".exp-location").value = experience.location;
+  });
+}
+const saved = loadData();
+if (saved) {
+  fillForm(saved);
+  renderPreview(saved);
 }
