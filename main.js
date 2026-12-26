@@ -3,6 +3,14 @@ const resume = document.querySelector(".resume-form");
 resume.addEventListener("input", () => {
   renderPreview(getFormData());
 });
+resume.addEventListener("click", (event) => {
+  const addButton = event.target.closest(".add");
+  const removeButton = event.target.closest(".remove");
+  if (!addButton && !removeButton) return;
+  if (addButton) addEntry(addButton);
+  if (removeButton) removeEntry(removeButton);
+  renderPreview(getFormData());
+});
 
 function renderPreview(data) {
   renderDetails(data.details);
@@ -237,4 +245,33 @@ function formatDates(start, end, ended) {
   }
 
   return `${start} – Present`;
+}
+function addEntry(button) {
+  const section = button.parentElement;
+  const entries = section.querySelectorAll(".entry");
+  const lastEntry = entries[entries.length - 1];
+  if (!lastEntry) return;
+
+  const newEntry = lastEntry.cloneNode(true);
+
+  newEntry.querySelectorAll("input").forEach((input) => {
+    if (input.type === "checkbox") {
+      input.checked = false;
+    } else {
+      input.value = "";
+    }
+  });
+
+  lastEntry.after(newEntry);
+}
+function removeEntry(button) {
+  const entry = button.closest(".entry");
+  if (!entry) return;
+
+  const section = entry.parentElement;
+  const entries = section.querySelectorAll(".entry");
+
+  if (entries.length <= 1) return;
+
+  entry.remove();
 }
