@@ -18,6 +18,9 @@ function renderPreview(data) {
   document
     .querySelector(".project-preview")
     .replaceChildren(...renderProjects(data.projects));
+  document
+    .querySelector(".experience-preview")
+    .replaceChildren(...renderExperience(data.experience));
 }
 
 function getFormData() {
@@ -182,8 +185,50 @@ function renderProjects(projects) {
     });
 }
 
-function renderExperience(experiences) {}
+function renderExperience(experiences) {
+  return experiences
+    .filter(
+      (experience) =>
+        experience.company.trim() !== "" ||
+        experience.role.trim() !== "" ||
+        experience.description.trim() !== "" ||
+        experience.location.trim() !== "" ||
+        experience.start.trim() !== "" ||
+        experience.end.trim() !== "",
+    )
+    .map((experience) => {
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("experience-item");
 
+      const role = document.createElement("div");
+      role.classList.add("experience-item-role");
+      role.textContent = experience.role;
+
+      const company = document.createElement("div");
+      company.classList.add("experience-item-company");
+      company.textContent = experience.company;
+
+      const dates = document.createElement("div");
+      dates.classList.add("experience-item-dates");
+      dates.textContent = formatDates(
+        experience.start,
+        experience.end,
+        experience.ended,
+      );
+
+      const location = document.createElement("div");
+      location.classList.add("experience-item-location");
+      location.textContent = experience.location;
+
+      const description = document.createElement("div");
+      description.classList.add("experience-item-description");
+      description.textContent = experience.description;
+
+      wrapper.append(role, company, dates, location, description);
+
+      return wrapper;
+    });
+}
 function formatDates(start, end, ended) {
   if (start.trim() === "") return "";
 
