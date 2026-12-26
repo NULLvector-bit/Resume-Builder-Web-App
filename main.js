@@ -1,5 +1,24 @@
 const resume = document.querySelector(".resume-form");
 let saveTimer;
+const preview = document.querySelector(".resume-preview");
+const templateButtons = document.querySelectorAll(".template-button");
+
+function applyTemplate(template) {
+  preview.classList.remove("template-1", "template-2");
+  preview.classList.add(template);
+  templateButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.template === template);
+  });
+}
+
+applyTemplate(localStorage.getItem("template") || "template-1");
+
+templateButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    applyTemplate(button.dataset.template);
+    localStorage.setItem("template", button.dataset.template);
+  });
+});
 resume.addEventListener("input", () => {
   const data = getFormData();
   renderPreview(data);

@@ -10,124 +10,178 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="./main.css" />
     <script src="./main.js" defer></script>
   </head>
   <body>
-    <div class="resume-form">
-      <div class="details">
-        <input type="text" class="name" placeholder="Enter name" />
-        <input type="email" class="email" placeholder="Enter email" />
-        <input type="tel" class="phone" placeholder="Enter phone" />
-        <input type="text" class="city" placeholder="Enter city" />
-        <input type="text" class="jobtitle" placeholder="Enter Job title" />
-        <input type="text" class="summary" placeholder="Enter summary" />
-      </div>
+    <div class="toolbar">
+      <button
+        type="button"
+        class="template-button"
+        data-template="template-1"
+        aria-pressed="true"
+      >
+        Template 1
+      </button>
+      <button
+        type="button"
+        class="template-button"
+        data-template="template-2"
+        aria-pressed="false"
+      >
+        Template 2
+      </button>
+      <label class="accent-label">
+        Accent
+        <input type="color" class="accent-picker" value="#111111" />
+      </label>
 
-      <div class="education">
-        <div class="entry education-entry">
-          <input
-            type="text"
-            class="institution"
-            placeholder="Enter institution name"
-          />
-          <input type="text" class="degree" placeholder="Enter degree" />
-          <div class="chronology">
-            <input
-              type="month"
-              class="edu-start"
-              placeholder="Enter Start date"
-            />
-            <input type="month" class="edu-end" placeholder="Enter end date" />
-            <p>Did it end?</p>
-            <input type="checkbox" class="edu-ended" />
-          </div>
-          <input type="text" class="grade" placeholder="Enter grade" />
-          <input
-            type="text"
-            class="edu-location"
-            placeholder="Enter institute location"
-          />
-          <button type="button" class="remove">Remove Entry</button>
-        </div>
-        <button type="button" class="add">Add new Entry</button>
-      </div>
+      <label class="font-label">
+        Font
+        <select class="font-picker">
+          <option value='"JetBrains Mono", monospace'>JetBrains Mono</option>
+          <option value='"Plus Jakarta Sans", sans-serif'>
+            Plus Jakarta Sans
+          </option>
+          <option value='"Manrope", sans-serif'>Manrope</option>
+        </select>
+      </label>
 
-      <div class="skills">
-        <div class="entry skills-entry">
-          <input type="text" class="skill" placeholder="Enter your skills" />
-          <button type="button" class="remove">Remove Entry</button>
-        </div>
-        <button type="button" class="add">Add new Entry</button>
-      </div>
-
-      <div class="project">
-        <div class="entry project-entry">
-          <input
-            type="text"
-            class="project-name"
-            placeholder="Enter project name"
-          />
-          <input
-            type="text"
-            class="project-summary"
-            placeholder="Enter project summary"
-          />
-          <input
-            type="text"
-            class="tools"
-            placeholder="Enter skills/tools used"
-          />
-          <input type="url" class="link" placeholder="Enter github link" />
-          <button type="button" class="remove">Remove Entry</button>
-        </div>
-        <button type="button" class="add">Add new Entry</button>
-      </div>
-
-      <div class="experience">
-        <div class="entry experience-entry">
-          <input type="text" class="company" placeholder="Enter company name" />
-          <input type="text" class="role" placeholder="Enter role" />
-          <div class="chronology">
-            <input
-              type="month"
-              class="exp-start"
-              placeholder="Enter Start date"
-            />
-            <input type="month" class="exp-end" placeholder="Enter end date" />
-            <p>Did it end?</p>
-            <input type="checkbox" class="exp-ended" />
-          </div>
-          <input
-            type="text"
-            class="description"
-            placeholder="Enter work description"
-          />
-          <input
-            type="text"
-            class="exp-location"
-            placeholder="Enter company location"
-          />
-          <button type="button" class="remove">Remove Entry</button>
-        </div>
-        <button type="button" class="add">Add new Entry</button>
-      </div>
+      <button type="button" class="download-button">Download PDF</button>
     </div>
-    <div class="resume-preview">
-      <div class="details-preview">
-        <div class="name-preview"></div>
-        <div class="jobtitle-preview"></div>
-        <div class="contact-preview">
-          <div class="email-preview"></div>
-          <div class="phone-preview"></div>
-          <div class="city-preview"></div>
+    <div class="workspace">
+      <div class="resume-form">
+        <div class="details">
+          <input type="text" class="name" placeholder="Enter name" />
+          <input type="email" class="email" placeholder="Enter email" />
+          <input type="tel" class="phone" placeholder="Enter phone" />
+          <input type="text" class="city" placeholder="Enter city" />
+          <input type="text" class="jobtitle" placeholder="Enter Job title" />
+          <input type="text" class="summary" placeholder="Enter summary" />
         </div>
-        <div class="summary-preview"></div>
+
+        <div class="education">
+          <div class="entry education-entry">
+            <input
+              type="text"
+              class="institution"
+              placeholder="Enter institution name"
+            />
+            <input type="text" class="degree" placeholder="Enter degree" />
+            <div class="chronology">
+              <input
+                type="month"
+                class="edu-start"
+                placeholder="Enter Start date"
+              />
+              <input
+                type="month"
+                class="edu-end"
+                placeholder="Enter end date"
+              />
+              <p>Did it end?</p>
+              <input type="checkbox" class="edu-ended" />
+            </div>
+            <input type="text" class="grade" placeholder="Enter grade" />
+            <input
+              type="text"
+              class="edu-location"
+              placeholder="Enter institute location"
+            />
+            <button type="button" class="remove">Remove Entry</button>
+          </div>
+          <button type="button" class="add">Add new Entry</button>
+        </div>
+
+        <div class="skills">
+          <div class="entry skills-entry">
+            <input type="text" class="skill" placeholder="Enter your skills" />
+            <button type="button" class="remove">Remove Entry</button>
+          </div>
+          <button type="button" class="add">Add new Entry</button>
+        </div>
+
+        <div class="project">
+          <div class="entry project-entry">
+            <input
+              type="text"
+              class="project-name"
+              placeholder="Enter project name"
+            />
+            <input
+              type="text"
+              class="project-summary"
+              placeholder="Enter project summary"
+            />
+            <input
+              type="text"
+              class="tools"
+              placeholder="Enter skills/tools used"
+            />
+            <input type="url" class="link" placeholder="Enter github link" />
+            <button type="button" class="remove">Remove Entry</button>
+          </div>
+          <button type="button" class="add">Add new Entry</button>
+        </div>
+
+        <div class="experience">
+          <div class="entry experience-entry">
+            <input
+              type="text"
+              class="company"
+              placeholder="Enter company name"
+            />
+            <input type="text" class="role" placeholder="Enter role" />
+            <div class="chronology">
+              <input
+                type="month"
+                class="exp-start"
+                placeholder="Enter Start date"
+              />
+              <input
+                type="month"
+                class="exp-end"
+                placeholder="Enter end date"
+              />
+              <p>Did it end?</p>
+              <input type="checkbox" class="exp-ended" />
+            </div>
+            <input
+              type="text"
+              class="description"
+              placeholder="Enter work description"
+            />
+            <input
+              type="text"
+              class="exp-location"
+              placeholder="Enter company location"
+            />
+            <button type="button" class="remove">Remove Entry</button>
+          </div>
+          <button type="button" class="add">Add new Entry</button>
+        </div>
       </div>
-      <div class="education-preview"></div>
-      <div class="skills-preview"></div>
-      <div class="project-preview"></div>
-      <div class="experience-preview"></div>
+      <div class="resume-preview template-1">
+        <div class="details-preview">
+          <div class="name-preview"></div>
+          <div class="jobtitle-preview"></div>
+          <div class="contact-preview">
+            <div class="email-preview"></div>
+            <div class="phone-preview"></div>
+            <div class="city-preview"></div>
+          </div>
+          <div class="summary-preview"></div>
+        </div>
+        <div class="education-preview"></div>
+        <div class="skills-preview"></div>
+        <div class="project-preview"></div>
+        <div class="experience-preview"></div>
+      </div>
     </div>
   </body>
 </html>
